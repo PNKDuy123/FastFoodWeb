@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào mừng - FastFoodDLH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor.hover,
+        .cursor-follower.hover {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* Container */
+        .welcome-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animated Background Elements */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 15%;
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 70%;
+        }
+
+        /* Logo/Icon */
+        .logo-container {
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+
+        .logo-icon {
+            font-size: 80px;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Brand Name */
+        .brand-name {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #fff, #ccc, #fff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            position: relative;
+        }
+
+        .brand-name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        /* Welcome Text */
+        .welcome-text {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ccc;
+            opacity: 0;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #999;
+            margin-bottom: 50px;
+            opacity: 0;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        /* Button */
+        .login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 45px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            border: 3px solid #fff;
+            transition: all 0.4s ease;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: #000;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .login-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .login-btn:hover {
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .login-btn span,
+        .login-btn i {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Floating Animation for Background Elements */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .bg-circle {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            animation-delay: 1s;
+            animation-duration: 8s;
+        }
+
+        .circle-3 {
+            animation-delay: 2s;
+            animation-duration: 7s;
+        }
+
+        /* Gradient Animation */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .brand-name {
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 48px;
+            }
+
+            .welcome-text {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                padding: 0 20px;
+            }
+
+            .login-btn {
+                padding: 15px 35px;
+                font-size: 18px;
+            }
+
+            .logo-icon {
+                font-size: 60px;
+            }
+
+            .custom-cursor,
+            .cursor-follower {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Background Elements -->
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+
+    <!-- Main Content -->
+    <div class="welcome-container">
+        <div class="logo-container">
+            <i class="fas fa-burger logo-icon"></i>
+        </div>
+
+        <h1 class="brand-name">FastFoodDLH</h1>
+
+        <p class="welcome-text">CHÀO MỪNG ĐẾN VỚI</p>
+
+        <p class="subtitle">
+            Trải nghiệm ẩm thực nhanh chóng, tiện lợi và đầy hương vị. 
+            Đặt hàng ngay để thưởng thức những món ăn tuyệt vời!
+        </p>
+
+        <a href="login.jsp" class="login-btn">
+            <span>Đăng Nhập</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+        const hoverElements = document.querySelectorAll('a, button, .logo-icon');
+
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        // Smooth follower animation
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            
+            follower.style.left = followerX + 'px';
+            follower.style.top = followerY + 'px';
+            
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        // Cursor hover effect
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+                follower.classList.add('hover');
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+                follower.classList.remove('hover');
+            });
+        });
+
+        // GSAP Animations
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+        // Main animation sequence
+        tl.to('.logo-container', {
+            opacity: 1,
+            scale: 1,
+            duration: 1,
+            ease: "back.out(1.7)"
+        })
+        .to('.brand-name', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: "power4.out"
+        }, "-=0.5")
+        .to('.brand-name::after', {
+            width: '200px',
+            duration: 0.8
+        }, "-=0.5")
+        .to('.welcome-text', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8
+        }, "-=0.4")
+        .to('.subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8
+        }, "-=0.4")
+        .to('.login-btn', {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1,
+            ease: "elastic.out(1, 0.5)"
+        }, "-=0.3");
+
+        // Floating logo animation
+        gsap.to('.logo-icon', {
+            y: -10,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut"
+        });
+
+        // Background circles animation
+        gsap.to('.circle-1', {
+            scale: 1.1,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut"
+        });
+
+        gsap.to('.circle-2', {
+            scale: 1.2,
+            duration: 4,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut",
+            delay: 1
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.querySelector('.welcome-container');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                container.appendChild(particle);
+                
+                gsap.to(particle, {
+                    y: -100 - Math.random() * 200,
+                    x: (Math.random() - 0.5) * 100,
+                    opacity: 0,
+                    duration: 3 + Math.random() * 3,
+                    repeat: -1,
+                    delay: Math.random() * 3
+                });
+            }
+        }
+        createParticles();
+
+        // Button hover animation
+        const loginBtn = document.querySelector('.login-btn');
+        loginBtn.addEventListener('mouseenter', () => {
+            gsap.to('.login-btn i', {
+                x: 5,
+                duration: 0.3,
+                ease: "power2.out"
+            });
+        });
+
+        loginBtn.addEventListener('mouseleave', () => {
+            gsap.to('.login-btn i', {
+                x: 0,
+                duration: 0.3,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

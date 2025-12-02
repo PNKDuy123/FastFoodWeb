@@ -1,0 +1,328 @@
+/* ============================= */
+/* Banner Styles - Black & White */
+/* ============================= */
+.banner {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Banner Slider */
+.banner-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.banner-slide.active {
+    opacity: 1;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Giữ nguyên màu sắc hình ảnh */
+}
+
+/* Overlay nhẹ để chữ rõ */
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 80px;
+}
+
+/* Banner Content */
+.banner-content {
+    max-width: 600px;
+    color: #fff;
+    z-index: 1;
+    animation: slideInLeft 1s ease-out;
+}
+
+.banner-content .banner-label {
+    display: inline-block;
+    background-color: #fff;
+    color: #000;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.banner-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.banner-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #f5f5f5;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.banner-content .banner-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Nút trắng đen sang trọng */
+.banner-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.banner-btn-primary {
+    background-color: #fff;
+    color: #000;
+}
+
+.banner-btn-primary:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.banner-btn-secondary {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.banner-btn-secondary:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* Banner Navigation */
+.banner-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.banner-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.banner-dot.active {
+    background-color: #fff;
+    width: 40px;
+    border-radius: 10px;
+}
+
+/* Arrows */
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255,255,255,0.9);
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.banner-arrow:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.banner-arrow.prev {
+    left: 30px;
+}
+
+.banner-arrow.next {
+    right: 30px;
+}
+
+/* Promo Banner */
+.promo-banner {
+    background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
+    color: #000;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border: 2px solid #000;
+}
+
+.promo-banner h3 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    color: #000;
+    font-weight: 700;
+}
+
+.promo-banner p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.promo-banner .promo-code {
+    display: inline-block;
+    background-color: #000;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin-top: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Mini Banner Grid */
+.mini-banners {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.mini-banner {
+    position: relative;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    border: 2px solid #f0f0f0;
+}
+
+.mini-banner:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+.mini-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Giữ nguyên màu sắc hình ảnh */
+}
+
+.mini-banner-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.mini-banner-content h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.mini-banner-content p {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #f0f0f0;
+}
+
+.mini-banner-btn {
+    padding: 10px 25px;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mini-banner-btn:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .banner { height: 400px; }
+}
+@media (max-width: 768px) {
+    .banner { height: 350px; }
+}
+@media (max-width: 576px) {
+    .banner { height: 300px; }
+}
